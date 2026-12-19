@@ -457,7 +457,9 @@ a {
   }
 
   .hero__text {
-    padding-top: clamp(4rem, 14svh, 7rem);
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: calc(14svh + 30px);
   }
 
   .hero__eyebrow {
