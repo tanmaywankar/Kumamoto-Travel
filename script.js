@@ -83,6 +83,20 @@ if (hero && heroBg && heroText && heroFg && !prefersReducedMotion) {
   updateParallax();
 }
 
+const ctaBtn = document.querySelector(".cta-btn");
+
+if (ctaBtn) {
+  ctaBtn.addEventListener("click", (event) => {
+    const target = document.querySelector(ctaBtn.getAttribute("href"));
+    if (!target || prefersReducedMotion) return;
+
+    event.preventDefault();
+    window.setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  });
+}
+
 const revealItems = document.querySelectorAll(".reveal");
 
 if (revealItems.length > 0) {
