@@ -92,7 +92,7 @@ a {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: clamp(3.5rem, 11svh, 7.5rem);
+  padding-top: clamp(6.5rem, 20svh, 13rem);
   transform: translate3d(0, var(--hero-text-y, 0px), 0);
   will-change: transform;
 }
@@ -101,22 +101,10 @@ a {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   padding: 0 1rem;
   user-select: none;
-}
-
-.hero__eyebrow {
-  font-size: clamp(1.1rem, 2.6vw, 2.15rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: rgba(29, 43, 33, 0.7);
-  margin-bottom: clamp(0.15rem, 0.5vw, 0.35rem);
-  margin-left: 0.12em;
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.35);
-  animation: heroRiseIn 850ms var(--ease-out) 500ms both;
 }
 
 .hero__title {
@@ -127,7 +115,7 @@ a {
   text-transform: uppercase;
   color: rgba(250, 252, 248, 0.94);
   text-shadow: 0 6px 32px rgba(15, 26, 20, 0.24);
-  animation: heroRiseIn 900ms var(--ease-out) 700ms both;
+  animation: heroRiseIn 900ms var(--ease-out) 600ms both;
 }
 
 .hero__fg {
@@ -173,7 +161,20 @@ a {
   display: flex;
   justify-content: center;
   padding: 0 1.25rem;
-  animation: heroRiseIn 800ms var(--ease-out) 1100ms both;
+  animation: heroRiseIn 800ms var(--ease-out) 1000ms both;
+}
+
+.hero__caption {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.1rem, 2.8svh, 2rem);
+  z-index: 5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(247, 248, 239, 0.85);
+  pointer-events: none;
+  animation: heroRiseIn 750ms var(--ease-out) 1150ms both;
 }
 
 @keyframes heroRiseIn {
@@ -459,12 +460,7 @@ a {
   .hero__text {
     align-items: center;
     padding-top: 0;
-    padding-bottom: calc(14svh + 30px);
-  }
-
-  .hero__eyebrow {
-    font-size: clamp(1rem, 4.4vw, 1.35rem);
-    margin-left: 0.08em;
+    padding-bottom: 10svh;
   }
 
   .hero__title {
@@ -472,7 +468,13 @@ a {
   }
 
   .hero__cta-wrap {
-    bottom: clamp(2rem, 8vh, 3.5rem);
+    bottom: clamp(5rem, 13svh, 7rem);
+  }
+
+  .hero__caption {
+    right: 1.25rem;
+    bottom: 1rem;
+    font-size: 0.8125rem;
   }
 
   .cta-btn {
@@ -503,9 +505,9 @@ a {
   .hero__bg,
   .hero__text,
   .hero__fg,
-  .hero__eyebrow,
   .hero__title,
   .hero__cta-wrap,
+  .hero__caption,
   .highlight-row__media img,
   .cta-btn,
   .cta-btn__icon {
