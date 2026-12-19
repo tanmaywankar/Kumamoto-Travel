@@ -58,6 +58,55 @@ a {
   padding: 0 var(--container-pad);
 }
 
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #131a14;
+  transition: opacity 500ms var(--ease-out), visibility 500ms var(--ease-out);
+}
+
+.loader.loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__text {
+  font-size: clamp(0.875rem, 2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 248, 239, 0.92);
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.loader__dots span {
+  opacity: 0.2;
+  animation: loaderDot 1.4s infinite ease-in-out both;
+}
+
+.loader__dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader__dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loaderDot {
+  0%, 80%, 100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
 .hero {
   position: relative;
   width: 100%;
@@ -83,8 +132,13 @@ a {
   object-position: center 82%;
   filter: brightness(0.84) contrast(1.04);
   transform: translate3d(0, var(--hero-bg-y, 0px), 0);
-  animation: heroMediaIn 1150ms var(--ease-out) both;
+  opacity: 0;
+  scale: 1.05;
   will-change: transform, opacity, scale;
+}
+
+body.is-ready .hero__bg {
+  animation: heroMediaIn 1150ms var(--ease-out) both;
 }
 
 .hero__text {
@@ -115,6 +169,11 @@ a {
   text-transform: uppercase;
   color: rgba(250, 252, 248, 0.94);
   text-shadow: 0 6px 32px rgba(15, 26, 20, 0.24);
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+body.is-ready .hero__title {
   animation: heroRiseIn 900ms var(--ease-out) 600ms both;
 }
 
@@ -124,8 +183,13 @@ a {
   object-position: center 82%;
   filter: brightness(0.86) contrast(1.05);
   transform: translate3d(0, var(--hero-fg-y, 0px), 0);
-  animation: heroMediaIn 1150ms var(--ease-out) both;
+  opacity: 0;
+  scale: 1.05;
   will-change: transform, opacity, scale;
+}
+
+body.is-ready .hero__fg {
+  animation: heroMediaIn 1150ms var(--ease-out) both;
 }
 
 .hero__scrim {
@@ -161,6 +225,11 @@ a {
   display: flex;
   justify-content: center;
   padding: 0 1.25rem;
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+body.is-ready .hero__cta-wrap {
   animation: heroRiseIn 800ms var(--ease-out) 1000ms both;
 }
 
@@ -174,6 +243,11 @@ a {
   letter-spacing: 0.04em;
   color: rgba(247, 248, 239, 0.85);
   pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+body.is-ready .hero__caption {
   animation: heroRiseIn 750ms var(--ease-out) 1150ms both;
 }
 
@@ -451,7 +525,56 @@ a {
 }
 
 @media (max-width: 640px) {
-  .hero {
+  .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #131a14;
+  transition: opacity 500ms var(--ease-out), visibility 500ms var(--ease-out);
+}
+
+.loader.loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__text {
+  font-size: clamp(0.875rem, 2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 248, 239, 0.92);
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.loader__dots span {
+  opacity: 0.2;
+  animation: loaderDot 1.4s infinite ease-in-out both;
+}
+
+.loader__dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader__dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loaderDot {
+  0%, 80%, 100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.hero {
     height: 100svh;
     max-height: 100svh;
     min-height: 520px;
@@ -508,12 +631,14 @@ a {
   .hero__title,
   .hero__cta-wrap,
   .hero__caption,
+  .loader__dots span,
   .highlight-row__media img,
   .cta-btn,
   .cta-btn__icon {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    scale: 1 !important;
     opacity: 1 !important;
   }
 

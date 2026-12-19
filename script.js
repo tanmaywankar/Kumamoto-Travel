@@ -2,10 +2,55 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
+const loader = document.getElementById("loader");
 const hero = document.querySelector(".hero");
 const heroBg = document.querySelector(".hero__bg");
 const heroText = document.querySelector(".hero__text");
 const heroFg = document.querySelector(".hero__fg");
+
+let pageStarted = false;
+
+const startPage = () => {
+  if (pageStarted) return;
+  pageStarted = true;
+
+  if (loader) {
+    loader.classList.add("loader--hidden");
+    window.setTimeout(() => loader.remove(), 550);
+  }
+
+  document.body.classList.add("is-ready");
+};
+
+const waitForImage = (img) =>
+  new Promise((resolve) => {
+    if (!img) {
+      resolve();
+      return;
+    }
+
+    const done = () => {
+      if (typeof img.decode === "function") {
+        img.decode().then(resolve).catch(resolve);
+      } else {
+        resolve();
+      }
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      done();
+    } else {
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    }
+  });
+
+const safetyTimer = window.setTimeout(startPage, 7000);
+
+Promise.all([waitForImage(heroBg), waitForImage(heroFg)]).then(() => {
+  window.clearTimeout(safetyTimer);
+  startPage();
+});
 
 if (hero && heroBg && heroText && heroFg && !prefersReducedMotion) {
   let ticking = false;
